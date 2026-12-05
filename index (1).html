@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion Tech | Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Text:wght@700;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #712edd;
+      --primary-dark: #250059;
+      --navy: #001038;
+      --navy-2: #0f2557;
+      --ink: #1b1b1f;
+      --body: #44464f;
+      --muted: #757680;
+      --border: #c5c6d0;
+      --chip: #ebddff;
+      --surface: #f5f3f8;
+      --surface-2: #efedf2;
+      --page: #fbf8fe;
+      --light-blue: #dbe1ff;
+      --white: #ffffff;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font: inherit; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: 'Spline Sans Mono', monospace; letter-spacing: 0.3px; }
+    h1, h2, h3, .headline { font-family: 'Red Hat Text', 'Instrument Sans', sans-serif; color: var(--navy); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 9999px; border: 1px solid transparent;
+      font-weight: 600; font-size: 15px; cursor: pointer; transition: all .2s ease;
+    }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--chip); }
+    .btn-ghost { background: var(--white); color: var(--navy); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    /* Header */
+    header.topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--white); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--primary);
+      color: var(--white); display: grid; place-items: center; font-weight: 700;
+      font-family: 'Red Hat Text', sans-serif;
+    }
+    .brand-name { font-family: 'Red Hat Text', sans-serif; font-weight: 700; font-size: 18px; color: var(--navy); line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-family: 'Spline Sans Mono', monospace; }
+    nav.primary-nav { display: flex; gap: 28px; }
+    nav.primary-nav a { font-weight: 600; font-size: 15px; color: var(--body); }
+    nav.primary-nav a:hover { color: var(--primary); }
+    .menu-toggle {
+      display: none; background: none; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; cursor: pointer; color: var(--navy); font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 80px; background: linear-gradient(180deg, var(--white) 0%, var(--page) 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-block; background: var(--chip); color: var(--primary-dark);
+      padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+      font-family: 'Spline Sans Mono', monospace; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 52px; line-height: 1.1; font-weight: 700; margin-bottom: 8px; }
+    .hero h1 span { color: var(--primary); display: block; }
+    .hero p.lead { font-size: 18px; color: var(--body); max-width: 560px; margin: 20px 0 32px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative; border-radius: var(--radius-lg); min-height: 420px; overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(113,46,221,.55), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(15,37,87,.9), transparent 55%),
+        linear-gradient(135deg, #250059 0%, #0f2557 60%, #001038 100%);
+      box-shadow: 0 24px 60px rgba(0,16,56,.25);
+    }
+    .hero-visual .grid-lines {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(219,225,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(219,225,255,.12) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-visual .cube {
+      position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; transform: translate(-50%,-50%) rotate(45deg);
+      border: 2px solid rgba(219,225,255,.45); border-radius: 24px; background: rgba(113,46,221,.25);
+    }
+    .hero-visual .label {
+      position: absolute; left: 20px; bottom: 20px; color: var(--light-blue);
+      font-family: 'Spline Sans Mono', monospace; font-size: 12px;
+      background: rgba(0,16,56,.6); padding: 6px 10px; border-radius: 8px;
+    }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-alt { background: var(--surface); }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: 40px; line-height: 1.15; margin-bottom: 12px; }
+    .section-head p { color: var(--body); font-size: 17px; }
+    .kicker { font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 10px; display: block; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .about-grid h2 { font-size: 40px; line-height: 1.15; margin-bottom: 20px; }
+    .about-grid p { color: var(--body); margin-bottom: 16px; font-size: 16px; }
+    .about-grid .intro { font-size: 20px; color: var(--navy); font-weight: 600; }
+    .values-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px;
+    }
+    .values-card h3 { font-size: 22px; margin-bottom: 20px; }
+    .values-list { list-style: none; display: grid; gap: 12px; }
+    .values-list li {
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+      background: var(--surface); border-radius: var(--radius-sm); font-weight: 600; color: var(--navy);
+    }
+    .values-list li::before {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0;
+    }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; gap: 12px; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,16,56,.08); border-color: var(--primary); }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--chip);
+      display: grid; place-items: center; color: var(--primary-dark); font-weight: 700; font-family: 'Red Hat Text', sans-serif;
+    }
+    .card h3 { font-size: 18px; }
+    .card p { color: var(--body); font-size: 14px; flex: 1; }
+    .card .card-footer { margin-top: auto; padding-top: 8px; }
+    .card .link-btn {
+      background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 0; font-size: 14px;
+    }
+    .card .link-btn:hover { text-decoration: underline; }
+    .services-intro { text-align: center; color: var(--body); margin: -24px auto 40px; max-width: 680px; }
+
+    /* Achievements */
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .metric {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; text-align: left;
+    }
+    .metric .value {
+      font-family: 'Red Hat Text', sans-serif; font-size: 40px; font-weight: 700; color: var(--primary); line-height: 1; margin-bottom: 10px;
+    }
+    .metric .name { font-weight: 600; color: var(--navy); font-size: 15px; }
+    .metric-note {
+      text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px;
+      font-family: 'Spline Sans Mono', monospace;
+    }
+    .badge {
+      display: inline-block; font-family: 'Spline Sans Mono', monospace; font-size: 11px; font-weight: 600;
+      background: var(--surface-2); color: var(--body); padding: 4px 10px; border-radius: 9999px; margin-bottom: 14px;
+    }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .project { padding: 0; overflow: hidden; }
+    .project .thumb {
+      height: 180px; position: relative;
+      background: linear-gradient(135deg, var(--chip) 0%, #c9b4f5 50%, var(--light-blue) 100%);
+    }
+    .project .thumb::after {
+      content: "Placeholder"; position: absolute; right: 14px; bottom: 14px;
+      font-family: 'Spline Sans Mono', monospace; font-size: 11px; background: rgba(255,255,255,.85);
+      color: var(--navy); padding: 4px 10px; border-radius: 9999px;
+    }
+    .project .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .project .category { font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--primary); font-weight: 600; }
+    .project h3 { font-size: 20px; }
+    .project p { color: var(--body); font-size: 14px; }
+    .project .card-footer { margin-top: auto; padding-top: 10px; }
+
+    /* Contact / Enquiry */
+    .enquiry-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+    .enquiry-info h2 { font-size: 40px; line-height: 1.15; margin-bottom: 16px; }
+    .enquiry-info p { color: var(--body); margin-bottom: 28px; }
+    .contact-list { display: grid; gap: 14px; }
+    .contact-item {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px;
+    }
+    .contact-item .k { font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 4px; display: block; }
+    .contact-item .v { font-weight: 600; color: var(--navy); word-break: break-word; }
+    .editable-note { font-size: 12px; color: var(--muted); margin-top: 12px; font-family: 'Spline Sans Mono', monospace; }
+
+    form.enquiry {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+      box-shadow: 0 16px 40px rgba(0,16,56,.06);
+    }
+    form.enquiry .full { grid-column: 1 / -1; }
+    .field label { display: block; font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+    .field label .req { color: var(--primary); }
+    .field input {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--page); color: var(--ink); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(113,46,221,.15); background: var(--white); }
+    .field input:invalid:not(:placeholder-shown):not(:focus) { border-color: #c0392b; }
+    .form-foot { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
+    .form-note { font-size: 13px; color: var(--muted); }
+    .status {
+      display: none; padding: 14px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 14px;
+    }
+    .status.show { display: block; }
+    .status.success { background: #e7f6ec; color: #16633a; border: 1px solid #b7e2c6; }
+    .status.error { background: #fdecea; color: #9b2c1f; border: 1px solid #f5c2bb; }
+
+    /* Reviews */
+    .reviews-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+    .reviews-head .section-head { text-align: left; margin: 0; }
+    .reviews-note { font-size: 14px; color: var(--muted); max-width: 520px; margin-top: 10px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review { display: flex; flex-direction: column; gap: 14px; }
+    .stars { color: #f0a500; letter-spacing: 3px; font-size: 16px; }
+    .review blockquote { color: var(--body); font-size: 15px; flex: 1; }
+    .review .who { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--surface-2); }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 9999px; background: var(--chip); color: var(--primary-dark);
+      display: grid; place-items: center; font-weight: 700; font-family: 'Red Hat Text', sans-serif;
+    }
+    .review .name { font-weight: 600; color: var(--navy); font-size: 15px; }
+    .review .meta { font-size: 13px; color: var(--muted); }
+    .review time { font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: var(--muted); margin-left: auto; }
+
+    /* Footer */
+    footer { background: var(--navy-2); color: var(--light-blue); padding: 64px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+    .footer-brand .brand-name { color: var(--white); }
+    .footer-brand .brand-sub { color: var(--light-blue); }
+    .footer-brand p { margin-top: 16px; font-size: 14px; max-width: 360px; opacity: .9; }
+    footer h4 { color: var(--white); font-family: 'Red Hat Text', sans-serif; font-size: 16px; margin-bottom: 16px; }
+    footer ul { list-style: none; display: grid; gap: 10px; font-size: 14px; }
+    footer ul a:hover { color: var(--white); text-decoration: underline; }
+    .footer-bottom {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(219,225,255,.2);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px;
+    }
+    .footer-bottom .mono { font-size: 11px; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 44px; }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-block; }
+      nav.primary-nav {
+        position: absolute; top: 80px; left: 0; right: 0; background: var(--white);
+        flex-direction: column; gap: 0; border-bottom: 1px solid var(--border); display: none;
+      }
+      nav.primary-nav.open { display: flex; }
+      nav.primary-nav a { padding: 14px 24px; border-top: 1px solid var(--surface-2); }
+      .topbar-cta { display: none; }
+      .hero-grid, .about-grid, .enquiry-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 48px 0 56px; }
+      .hero h1 { font-size: 38px; }
+      .hero-visual { min-height: 300px; }
+      .section-head h2, .about-grid h2, .enquiry-info h2 { font-size: 32px; }
+      section { padding: 64px 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .services-grid, .metrics-grid, .projects-grid, .reviews-grid { grid-template-columns: 1fr; }
+      form.enquiry { grid-template-columns: 1fr; padding: 24px; }
+      .hero h1 { font-size: 32px; }
+      .hero-actions .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-head h2, .about-grid h2, .enquiry-info h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Top Navigation -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Fusion Tech home">
+        <span class="brand-mark">F</span>
+        <span>
+          <span class="brand-name" style="display:block">Fusion Tech</span>
+          <span class="brand-sub">Digital Solutions</span>
+        </span>
+      </a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#contact" class="btn btn-primary topbar-cta">Start Your Project</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title" style="padding-bottom:80px">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Digital Solutions</span>
+          <h1 id="hero-title">
+            Turning Your Ideas Into Digital Reality
+            <span>Build It Together.</span>
+          </h1>
+          <p class="lead">
+            Looking for a website, a custom application, or a digital solution for your business?
+            Fusion Tech is here to turn your vision into something real.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+            <a href="#projects" class="btn btn-outline">Explore Our Work</a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Abstract 3D technology visual representing Fusion Tech digital engineering">
+          <div class="grid-lines"></div>
+          <div class="cube"></div>
+          <div class="label">Fusion Tech / Digital Engineering</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <span class="kicker">01 / ABOUT</span>
+          <h2 id="about-title">A Little About Us</h2>
+          <p class="intro">Fusion Tech started with one simple idea: every business deserves a strong digital presence.</p>
+          <p>We work with customers to understand their goals, plan their projects, and build digital solutions that suit their needs. We believe good work comes from good communication, creativity, and attention to detail.</p>
+          <p>Fusion Tech is a digital solutions company that helps individuals, startups, and businesses bring their ideas to life. From designing websites to developing customized digital solutions, we focus on one thing: making technology useful, accessible, and effective for everyone.</p>
+        </div>
+        <div class="values-card">
+          <h3>Our Values</h3>
+          <ul class="values-list">
+            <li>Customer-first approach</li>
+            <li>Creative thinking</li>
+            <li>Quality development</li>
+            <li>Transparent communication</li>
+            <li>Continuous improvement</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-alt" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">02 / SERVICES</span>
+          <h2 id="services-title">Our Services</h2>
+          <p>Tailored websites, web applications, and digital experiences built around your business goals.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card">
+            <div class="icon">W</div>
+            <h3>Website Development</h3>
+            <p>Fast, responsive websites engineered with clean architecture and reliable performance across devices.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">E</div>
+            <h3>E-commerce Website Development</h3>
+            <p>Secure online storefronts with intuitive product discovery, cart flows, and smooth checkout experiences.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">P</div>
+            <h3>Portfolio Website Development</h3>
+            <p>Focused showcase sites that present your work, credentials, and case studies with clarity and polish.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">B</div>
+            <h3>Business Website Development</h3>
+            <p>Credible company websites structured to explain your offerings, build trust, and capture client enquiries.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">A</div>
+            <h3>Custom Web Applications</h3>
+            <p>Purpose-built web software, client portals, and internal dashboards tailored to your exact workflows.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">U</div>
+            <h3>UI/UX Design</h3>
+            <p>User-centered wireframes, interactive prototypes, and design systems that make products effortless to use.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">R</div>
+            <h3>Website Redesign</h3>
+            <p>Modernizing outdated sites with refreshed visual hierarchy, faster load times, and mobile responsiveness.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+          <article class="card">
+            <div class="icon">T</div>
+            <h3>Technical Consulting</h3>
+            <p>End-to-end technical consulting, workflow automation, and custom integrations that simplify daily operations.</p>
+            <div class="card-footer"><a href="#contact" class="link-btn">Contact Us &rarr;</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" aria-labelledby="ach-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">03 / ACHIEVEMENTS</span>
+          <h2 id="ach-title">Our Work Speaks for Us</h2>
+          <p>Company metrics are managed via the Admin Dashboard and shown as placeholders until verified company figures are published.</p>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="badge">Editable in Admin Dashboard</span>
+            <div class="value">&mdash;</div>
+            <div class="name">Projects Completed</div>
+          </div>
+          <div class="metric">
+            <span class="badge">Editable in Admin Dashboard</span>
+            <div class="value">&mdash;</div>
+            <div class="name">Happy Clients</div>
+          </div>
+          <div class="metric">
+            <span class="badge">Editable in Admin Dashboard</span>
+            <div class="value">&mdash;</div>
+            <div class="name">Customer Satisfaction</div>
+          </div>
+          <div class="metric">
+            <span class="badge">Editable in Admin Dashboard</span>
+            <div class="value">&mdash;</div>
+            <div class="name">Successful Deliveries</div>
+          </div>
+        </div>
+        <p class="metric-note">PLACEHOLDER METRIC</p>
+      </div>
+    </section>
+
+    <!-- Previous Projects -->
+    <section id="projects" class="section-alt" aria-labelledby="proj-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">04 / PROJECTS</span>
+          <h2 id="proj-title">Our Previous Projects</h2>
+          <p>Sample placeholder case studies demonstrating how Fusion Tech structures and delivers digital products. Projects can be added, edited, or removed from the Admin Dashboard.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="card project">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="body">
+              <span class="category">E-commerce Website</span>
+              <h3>Retail Storefront Platform (Placeholder)</h3>
+              <p>Placeholder e-commerce project featuring responsive catalog filtering, clean cart drawer, and streamlined checkout flow.</p>
+              <div class="card-footer"><button class="btn btn-ghost" type="button">View Project</button></div>
+            </div>
+          </article>
+          <article class="card project">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="body">
+              <span class="category">Custom Web Application</span>
+              <h3>Operations Analytics Portal (Placeholder)</h3>
+              <p>Placeholder custom web application designed to centralize team metrics, client requests, and project milestones.</p>
+              <div class="card-footer"><button class="btn btn-ghost" type="button">View Project</button></div>
+            </div>
+          </article>
+          <article class="card project">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="body">
+              <span class="category">Portfolio Website</span>
+              <h3>Studio Portfolio &amp; Brand Site (Placeholder)</h3>
+              <p>Placeholder responsive portfolio and business website crafted for clear storytelling across desktop and mobile.</p>
+              <div class="card-footer"><button class="btn btn-ghost" type="button">View Project</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Start Your Project / Enquiry Form -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container enquiry-grid">
+        <div class="enquiry-info">
+          <span class="kicker">05 / START YOUR PROJECT</span>
+          <h2 id="contact-title">Start Your Project</h2>
+          <p>Have a project in mind? Tell us a little about it. Share your requirements, and our team will get in touch to discuss the next steps.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="k">Email Address (Placeholder)</span>
+              <span class="v">hello@fusiontech-placeholder.example</span>
+            </div>
+            <div class="contact-item">
+              <span class="k">Phone Number (Placeholder)</span>
+              <span class="v">+1 (555) 010-9900</span>
+            </div>
+            <div class="contact-item">
+              <span class="k">Business Location (Placeholder)</span>
+              <span class="v">Tech Hub Suite 200, City Center</span>
+            </div>
+            <div class="contact-item">
+              <span class="k">WhatsApp Contact (Placeholder)</span>
+              <span class="v">+1 (555) 010-9901</span>
+            </div>
+          </div>
+          <p class="editable-note">Editable Placeholders &mdash; Update in Admin</p>
+        </div>
+
+        <form class="enquiry" id="enquiryForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+          </div>
+          <div class="field full">
+            <label for="phone">Mobile Number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" required />
+          </div>
+
+          <div class="form-foot">
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Submit Project Request</button>
+            <p class="form-note">Your details are stored securely and reviewed directly by the Fusion Tech team.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="section-alt" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews-head">
+          <div class="section-head">
+            <span class="kicker">06 / REVIEWS</span>
+            <h2 id="reviews-title">What Our Customers Say</h2>
+            <p class="reviews-note">Sample placeholders are shown below during development. Verified average ratings and satisfaction percentages will appear only once genuine customer reviews are approved.</p>
+          </div>
+          <a href="#reviews" class="btn btn-outline">Submit a Review</a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="card review">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Sample review text. Replace with approved customer feedback from the Admin Dashboard.</blockquote>
+            <div class="who">
+              <div class="avatar">A</div>
+              <div>
+                <div class="name">Sample Client A</div>
+                <div class="meta">Business Website (Sample)</div>
+              </div>
+              <time datetime="2026-11-15">2026-11-15</time>
+            </div>
+          </article>
+          <article class="card review">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Sample review text. Replace with approved customer feedback from the Admin Dashboard.</blockquote>
+            <div class="who">
+              <div class="avatar">B</div>
+              <div>
+                <div class="name">Sample Client B</div>
+                <div class="meta">E-commerce Store (Sample)</div>
+              </div>
+              <time datetime="2026-11-22">2026-11-22</time>
+            </div>
+          </article>
+          <article class="card review">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Sample review text. Replace with approved customer feedback from the Admin Dashboard.</blockquote>
+            <div class="who">
+              <div class="avatar">C</div>
+              <div>
+                <div class="name">Sample Client C</div>
+                <div class="meta">Web Application (Sample)</div>
+              </div>
+              <time datetime="2026-12-01">2026-12-01</time>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark">F</span>
+            <span>
+              <span class="brand-name" style="display:block">Fusion Tech</span>
+              <span class="brand-sub">Digital Solutions</span>
+            </span>
+          </a>
+          <p>Turning Your Ideas Into Digital Reality. Useful, accessible, and effective digital solutions for individuals, startups, and businesses.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Previous Projects</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+            <li><a href="#services">E-commerce Development</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:hello@fusiontech-placeholder.example">hello@fusiontech-placeholder.example</a></li>
+            <li><a href="#top">LinkedIn</a></li>
+            <li><a href="#top">GitHub</a></li>
+            <li><a href="#top">X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fusion Tech. All rights reserved.</span>
+        <span class="mono">Turning Your Ideas Into Digital Reality.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Apps Script Web App URL (deployed from Code.gs)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwY2-OujynbQ2p8zrbbnCG8Cr3p28TbcT4dmqIGwumaZhQPkKFV8nzQf8JzbEBuWdg/exec";
+
+    const form = document.getElementById("enquiryForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("status");
+    const nav = document.getElementById("primaryNav");
+    const menuToggle = document.getElementById("menuToggle");
+
+    // Mobile menu
+    menuToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    function showStatus(type, message) {
+      statusEl.className = "status show " + type;
+      statusEl.textContent = message;
+    }
+    function showSuccess() {
+      showStatus("success", "Thanks! Your project request has been received. Our team will be in touch soon.");
+      form.reset();
+    }
+    function showError() {
+      showStatus("error", "Something went wrong. Please check your connection and try again.");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      statusEl.className = "status";
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+
+      if (!name || !email || !phone) {
+        showError();
+        statusEl.textContent = "Please fill in your name, email, and phone number.";
+        return;
+      }
+
+      const params = new URLSearchParams({ name, email, phone });
+      const url = SCRIPT_URL + "?" + params.toString();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError())
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Project Request";
+        });
+    });
+  </script>
+</body>
+</html>
